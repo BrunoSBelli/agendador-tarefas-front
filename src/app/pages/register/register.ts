@@ -6,6 +6,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { PasswordField } from '../../shared/components/password-field/password-field';
 import { ReactiveFormsModule, FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
   imports: [
@@ -16,6 +17,7 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, FormControl, Validators } 
     MatSelectModule,
     PasswordField,
     ReactiveFormsModule,
+    CommonModule
   ],
   selector: 'app-register',
   styleUrl: './register.scss',
