@@ -5,7 +5,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { PasswordField } from '../../shared/components/password-field/password-field';
-import { ReactiveFormsModule, FormBuilder, FormGroup, FormControl } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
 
 @Component({
   imports: [
@@ -27,8 +27,8 @@ export class Register {
 
   constructor(private formBuilder: FormBuilder) {
     this.form = this.formBuilder.group({
-      fullName: [''],
-      email: [''],
+      fullName: ['',[Validators.required, Validators.minLength(3)]],
+      email: ['', [Validators.required, Validators.email]],
       password: [''],
     });
   }
@@ -38,6 +38,11 @@ export class Register {
   }
 
   submit(){
-    console.log(this.form.value)
+    if(this.form.invalid){
+      this.form.markAllAsTouched();    
+      return
+
+    }
+    console.log("Formulario submetido", this.form.value)
   }
 }

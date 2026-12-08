@@ -19,7 +19,7 @@
 
         </mat-card-content>
         <mat-card-actions>
-            <button matButton="elevated" class="full-width" (click)="submit()">Cadastrar</button>
+            <button matButton="elevated" class="full-width" (click)="submit()"[disabled]="form.invalid">Cadastrar</button>
         </mat-card-actions>
     </mat-card>
 </div>
