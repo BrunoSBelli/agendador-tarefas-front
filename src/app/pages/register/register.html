@@ -9,11 +9,8 @@
                 <mat-form-field class="full-width">
                     <mat-label>Nome Completo</mat-label>
                     <input matInput formControlName="fullName" placeholder="Digite o seu nome completo">
-                    @if (form.get('fullName')?.errors?.['required']) {
-                    <mat-error>O nome completo é obrigatório</mat-error>
-                    }
-                    @if (form.get('fullName')?.errors?.['minlength']) {
-                    <mat-error>Cadastre um nome com mais de 3 letras</mat-error>
+                    @if (fullNameErrors) {
+                    <mat-error>{{fullNameErrors}}</mat-error>
                     }
                     <mat-error></mat-error>
                 </mat-form-field>
@@ -21,11 +18,8 @@
                 <mat-form-field class="full-width">
                     <mat-label>Email</mat-label>
                     <input matInput formControlName="email" placeholder="Digite o seu email">
-                    @if (form.get('email')?.errors?.['required']) {
-                    <mat-error>O cadastro do e-mail é obrigatório</mat-error>
-                    }
-                    @if (form.get('email')?.errors?.['email']) {
-                    <mat-error>Este e-mail é inválido</mat-error>
+                    @if (emailErrors) {
+                    <mat-error>{{emailErrors}}</mat-error>
                     }
                 </mat-form-field>
                 <input-password-field [control]="passwordControl"></input-password-field>

@@ -13,7 +13,14 @@ import { MatInputModule } from '@angular/material/input';
 })
 export class PasswordField {
   hide = signal(true);
-  @Input({required: true}) control!: FormControl;
+  @Input({required: true}) control!: FormControl; //non-null assertion operation - Essa propriedade vai vir em tempo de compilação
+
+  get passwordErrors(): string | null {
+    const control = this.control;
+    if (control?.hasError('required')) return 'A senha é obrigatório';
+    if (control?.hasError('minlength')) return 'Cadastre uma senha com no mínimo de 6 letras';
+    return null;
+  }
 
   clickEvent(event: MouseEvent) {
     this.hide.set(!this.hide());
