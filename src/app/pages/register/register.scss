@@ -1,0 +1,21 @@
+.register-component {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #c1baba;
+}
+.register-component mat-card {
+  width: 400px;
+  padding: 20px;
+  box-shadow: none;
+  background-color: #c1baba;
+}
+
+.register-component .mat-mdc-text-field-wrapper {
+  border-radius: 25px !important;
+
+  .mdc-line-ripple {
+    display: none;
+  }
+}
