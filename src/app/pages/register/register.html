@@ -8,7 +8,7 @@
             <form [formGroup]="form">
                 <mat-form-field class="full-width">
                     <mat-label>Nome Completo</mat-label>
-                    <input matInput formControlName="fullName" placeholder="Digite o seu nome completo">
+                    <input matInput formControlName="nome" placeholder="Digite o seu nome completo">
                     @if (fullNameErrors) {
                     <mat-error>{{fullNameErrors}}</mat-error>
                     }
@@ -27,8 +27,15 @@
 
         </mat-card-content>
         <mat-card-actions>
-            <button matButton="elevated" class="full-width" (click)="submit()"
-                [disabled]="form.invalid">Cadastrar</button>
+            <button matButton="elevated" class="full-width" (click)="submit()" [disabled]="form.invalid || isLoading">
+                <span class="cad-button-content">
+                    {{isLoading ? " Cadastrando..." : "Cadastrar"}}
+                    @if (isLoading) {
+                    <mat-spinner diameter="20"></mat-spinner>
+                    }
+
+                </span>
+            </button>
         </mat-card-actions>
     </mat-card>
 </div>
