@@ -28,6 +28,11 @@ interface UserRegisterResponse {
   telefones: [{ numero: string; ddd: string }] | null;
 }
 
+export interface UserLoginPayload{
+  email: string;
+  senha: string;
+}
+
 @Service()
 export class User {
   private apiUrl = 'http://localhost:8083';
@@ -38,5 +43,9 @@ export class User {
 
   register(body: UserRegisterPayload): Observable<UserRegisterResponse> {
     return this.http.post<UserRegisterResponse>(`${this.apiUrl}/usuario`, body);
+  }
+
+  login(body: UserLoginPayload): Observable<string> {
+    return this.http.post<string>(`${this.apiUrl}/usuario/login`, body,{responseType: 'text' as 'json'});
   }
 }
