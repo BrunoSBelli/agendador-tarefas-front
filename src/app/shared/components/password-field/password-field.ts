@@ -6,19 +6,26 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 
 @Component({
-  imports: [MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule, ReactiveFormsModule],
+  imports: [
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule,
+    ReactiveFormsModule,
+  ],
   selector: 'input-password-field',
   styleUrl: './password-field.scss',
   templateUrl: './password-field.html',
 })
 export class PasswordField {
   hide = signal(true);
-  @Input({required: true}) control!: FormControl; //non-null assertion operation - Essa propriedade vai vir em tempo de compilação
+  @Input({ required: true }) control!: FormControl; //non-null assertion operation - Essa propriedade vai vir em tempo de compilação
+  @Input() placeholder: string = 'Digite a sua senha';
 
   get passwordErrors(): string | null {
     const control = this.control;
-    if (control?.hasError('required')) return 'A senha é obrigatório';
-    if (control?.hasError('minlength')) return 'Cadastre uma senha com no mínimo de 6 letras';
+    if (control?.hasError('required')) return 'A senha é um campo obrigatório';
+    if (control?.hasError('minlength')) return 'A senha conter no mínimo de 6 letras';
     return null;
   }
 
