@@ -3,29 +3,31 @@
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background-color: #c1baba;
+  background-color: #EEF0F3;
 
-  mat-card {
-    width: 400px;
-    padding: 20px;
-    box-shadow: none;
-    background-color: #c1baba;
+   mat-card {
+  width: 400px;
+  padding: 20px;
+  box-shadow: none;
+  background-color: #F7F8FA;
+}
+
+.mat-mdc-text-field-wrapper {
+  border-radius: 25px !important;
+
+  .mdc-line-ripple {
+    display: none;
   }
+}
 
-  .mat-mdc-text-field-wrapper {
-    border-radius: 25px !important;
 
-    .mdc-line-ripple {
-      display: none;
-    }
+.cad-button-content {
+  display: inline-flex;
+  align-items: center;
+
+  mat-spinner {
+    margin-left: 8px;
   }
+}
 
-  .cad-button-content {
-    display: inline-flex;
-    align-items: center;
-
-    mat-spinner {
-      margin-left: 8px;
-    }
-  }
 }
