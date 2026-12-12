@@ -16,6 +16,7 @@ import { User, UserLoginPayload } from '../../services/user';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
+import { Auth } from '../../services/auth';
 
 @Component({
   imports: [
@@ -42,6 +43,7 @@ export class Login {
     private userService: User,
     private router: Router,
     private cdr: ChangeDetectorRef,
+    private authenticationService: Auth
   ) {
     this.form = this.formBuilder.group({
       email: this.formBuilder.control('', {
@@ -84,7 +86,10 @@ export class Login {
       )
       .subscribe({
         next: (response) => {
+
+          this.authenticationService.saveToken(response)
           this.router.navigate(['/']);
+
         },
         error: (error) => {
           console.error(`Erro ao logar usuário`, error);
