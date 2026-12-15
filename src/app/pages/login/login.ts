@@ -43,7 +43,7 @@ export class Login {
     private userService: User,
     private router: Router,
     private cdr: ChangeDetectorRef,
-    private authenticationService: Auth
+    private authService: Auth,
   ) {
     this.form = this.formBuilder.group({
       email: this.formBuilder.control('', {
@@ -55,6 +55,12 @@ export class Login {
         nonNullable: true,
       }),
     });
+  }
+
+  ngOnInit(): void {
+    if (this.authService.isLoggedIn()) {
+      this.router.navigate(['/tasks']);
+    }
   }
 
   get emailErrors(): string | null {
@@ -86,10 +92,8 @@ export class Login {
       )
       .subscribe({
         next: (response) => {
-
-          this.authenticationService.saveToken(response)
-          this.router.navigate(['/']);
-
+          this.authService.saveToken(response);
+          this.router.navigate(['/tasks']);
         },
         error: (error) => {
           console.error(`Erro ao logar usuário`, error);
