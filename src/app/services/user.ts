@@ -1,6 +1,8 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
-import { Observable } from 'rxjs';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { inject, Service, signal } from '@angular/core';
+import { Observable, tap } from 'rxjs';
+import { JwtHelperService } from '@auth0/angular-jwt';
+import { Auth } from './auth';
 
 interface UserRegisterPayload {
   nome: string;
@@ -8,10 +10,9 @@ interface UserRegisterPayload {
   senha: string;
 }
 
-interface UserRegisterResponse {
+export interface UserResponse {
   nome: string;
   email: string;
-  senha: string;
   enderecos:
     | [
         {
@@ -28,7 +29,7 @@ interface UserRegisterResponse {
   telefones: [{ numero: string; ddd: string }] | null;
 }
 
-export interface UserLoginPayload{
+export interface UserLoginPayload {
   email: string;
   senha: string;
 }
@@ -38,14 +39,47 @@ export class User {
   private apiUrl = 'http://localhost:8083';
 
   private http = inject(HttpClient);
+  private jwtHelper = new JwtHelperService();
+  private authService = inject(Auth);
 
-  constructor() {}
+  user = signal<UserResponse | null>(null);
 
-  register(body: UserRegisterPayload): Observable<UserRegisterResponse> {
-    return this.http.post<UserRegisterResponse>(`${this.apiUrl}/usuario`, body);
+  constructor() {
+    const usuarioSalvo = this.authService.getUser();
+    if (usuarioSalvo) {
+      this.user.set(usuarioSalvo);
+    }
+  }
+
+  register(body: UserRegisterPayload): Observable<UserResponse> {
+    return this.http.post<UserResponse>(`${this.apiUrl}/usuario`, body);
   }
 
   login(body: UserLoginPayload): Observable<string> {
-    return this.http.post<string>(`${this.apiUrl}/usuario/login`, body,{responseType: 'text' as 'json'});
+    return this.http.post<string>(`${this.apiUrl}/usuario/login`, body, {
+      responseType: 'text' as 'json',
+    });
+  }
+
+  getUserbyEmail(token: string): Observable<UserResponse> {
+    const email = this.getEmailByToken(token);
+    if (!email) throw Error('Token Inválido');
+
+    const headers = new HttpHeaders({ Authorization: `${token}` });
+
+    return this.http.get<UserResponse>(`${this.apiUrl}/usuario?email=${email}`, { headers });
+  }
+
+  getEmailByToken(token: string): string | null {
+    try {
+      const decoded = this.jwtHelper.decodeToken(token);
+      return decoded?.sub || null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  getUser(): UserResponse | null {
+    return this.user();
   }
 }

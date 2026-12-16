@@ -92,7 +92,10 @@ export class Login {
       )
       .subscribe({
         next: (response) => {
-          this.authService.saveToken(response);
+          this.authService.saveToken(response); // salva Token no LocalStorage
+          this.userService.getUserbyEmail(response)?.subscribe({ // pega email pelo Token
+            next: (user) => this.authService.saveUser(user), // salva email na LocalStorage
+          });
           this.router.navigate(['/tasks']);
         },
         error: (error) => {
