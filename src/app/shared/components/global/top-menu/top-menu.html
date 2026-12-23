@@ -16,7 +16,7 @@
     @if (isLoggedIn){
     <div mat-card-avatar [matMenuTriggerFor]="menu" class="avatar-usuario">{{getInicialUsuario()}}</div>
     <mat-menu #menu="matMenu">
-        <button mat-menu-item>Meus Dados</button>
+        <button mat-menu-item routerLink="/user-data">Meus Dados</button>
         <button mat-menu-item (click)="logout()">Sair</button>
     </mat-menu>
 
