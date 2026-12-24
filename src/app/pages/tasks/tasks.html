@@ -1,0 +1,40 @@
+<section class="tasks-component" [class.empty]="!hasTasks()">
+
+    @if (!hasTasks()) {
+    <mat-card appearance="outlined" class="tasks-card">
+        <mat-card-content class="tasks-content">
+            <h2>📋 Minhas Tarefas</h2>
+            <p>Você ainda não tem tarefas criadas. Começe criando a sua primeira tarefa</p>
+
+            <button mat-flat-button (click)="cadastrarTarefa()">+ Cadastrar minha primeira tarefa</button>
+        </mat-card-content>
+    </mat-card>
+    }@else {
+    <mat-accordion class="tasks-accordion full-width">
+        @for (task of tasks(); track task.id) {
+        <mat-expansion-panel class="tasks-expansion-panel">
+            <mat-expansion-panel-header>
+                <mat-panel-title class="tasks-title"> {{task.nomeTarefa}} </mat-panel-title>
+                <mat-panel-description>
+                    <mat-icon
+                        class="task-icon">calendar_month</mat-icon>{{normalizarDataEventoString(task.dataEvento).dataString}}
+                    <mat-icon
+                        class="task-icon">schedule</mat-icon>{{normalizarDataEventoString(task.dataEvento).tempoString}}
+                </mat-panel-description>
+                <button class="task-action-button" matIconButton matSuffix (click)="editarTarefa(task)">
+                    <mat-icon>edit</mat-icon>
+                </button>
+                <button class="task-action-button" matIconButton matSuffix (click)="deletarTarefa(task.id)">
+                    <mat-icon>delete</mat-icon>
+                </button>
+
+
+            </mat-expansion-panel-header>
+            <p>{{task.descricao}}</p>
+        </mat-expansion-panel>
+        }
+    </mat-accordion>
+    <button mat-flat-button (click)="cadastrarTarefa()">+ Cadastrar nova tarefa</button>
+    }
+
+</section>
