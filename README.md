@@ -121,7 +121,7 @@ src/
 
 ## Repositórios relacionados
 
-- **BFF (Spring Boot):** [README do agendador_de_tarefas](https://github.com/BrunoSBelli/bff-agendador-tarefas) 
+- **BFF (Spring Boot):** [README do BFF - agendador_de_tarefas](https://github.com/BrunoSBelli/bff-agendador-tarefas) 
 - **Serviço de usuário:** [README do usuario](https://github.com/BrunoSBelli/usuario) 
 - **Serviço de tarefas:**  [README do agendador_de_tarefas](https://github.com/BrunoSBelli/agendador_de_tarefas) 
 - **Serviço de notificação:** [README da notificacao](https://github.com/BrunoSBelli/notificacao) 
