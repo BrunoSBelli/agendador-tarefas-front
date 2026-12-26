@@ -2,8 +2,6 @@
 
 Aplicação web para **cadastro de usuários, login e gerenciamento de tarefas**, feita em Angular. O front consome o **BFF** (Backend For Frontend) do projeto, que por sua vez conversa com os microsserviços de usuário, tarefas e notificação.
 
-![Tela inicial](docs/home.png)
-
 ## Sumário
 
 - [Funcionalidades](#funcionalidades)
@@ -123,10 +121,10 @@ src/
 
 ## Repositórios relacionados
 
-- **BFF (Spring Boot):**[README do agendador_de_tarefas](https://github.com/BrunoSBelli/bff-agendador-tarefas) |
-- **Serviço de usuário:** [README do usuario](https://github.com/BrunoSBelli/usuario) |
-- **Serviço de tarefas:**  [README do agendador_de_tarefas](https://github.com/BrunoSBelli/agendador_de_tarefas) |
-- **Serviço de notificação:** [README da notificacao](https://github.com/BrunoSBelli/notificacao) |
+- **BFF (Spring Boot):**[README do agendador_de_tarefas](https://github.com/BrunoSBelli/bff-agendador-tarefas) 
+- **Serviço de usuário:** [README do usuario](https://github.com/BrunoSBelli/usuario) 
+- **Serviço de tarefas:**  [README do agendador_de_tarefas](https://github.com/BrunoSBelli/agendador_de_tarefas) 
+- **Serviço de notificação:** [README da notificacao](https://github.com/BrunoSBelli/notificacao) 
 
 ## Autor
 
